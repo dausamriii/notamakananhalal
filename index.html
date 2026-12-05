@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makanan Halal Lagi Baik</title>
+<style>
+:root {
+  --hijau: #08745b;
+  --gelap: #064b3c;
+  --krim: #fffaf0;
+  --emas: #d7a83e;
+  --putih: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5faf6;
+  color: #20352d;
+  line-height: 1.7;
+}
+header {
+  background: var(--gelap);
+  color: white;
+  padding: 45px 20px;
+  text-align: center;
+}
+header h1 { font-size: 38px; margin: 10px; }
+header p { color: #d9eee5; }
+nav {
+  background: white;
+  padding: 12px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px #0001;
+}
+nav a {
+  color: var(--gelap);
+  text-decoration: none;
+  margin: 8px;
+  font-weight: bold;
+}
+.container { width: min(1000px, 92%); margin: auto; }
+section { padding: 35px 0; }
+h2 { color: var(--gelap); }
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  margin: 15px 0;
+  box-shadow: 0 4px 15px #0000000d;
+}
+button {
+  background: var(--hijau);
+  color: white;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover { background: var(--gelap); }
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  margin: 6px 0 15px;
+  border: 1px solid #cbdcd2;
+  border-radius: 8px;
+  font: inherit;
+}
+.hidden { display: none !important; }
+.hero-button { background: var(--emas); color: #35270b; }
+.arabic {
+  direction: rtl;
+  text-align: right;
+  font-family: "Times New Roman", serif;
+  font-size: 27px;
+  line-height: 2;
+  color: var(--gelap);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 15px;
+}
+.pyramid { text-align: center; font-weight: bold; }
+.level {
+  margin: 7px auto;
+  padding: 12px;
+  border-radius: 8px;
+}
+.l1 { width: 40%; background: #f4d88b; }
+.l2 { width: 60%; background: #cce7a9; }
+.l3 { width: 78%; background: #a9d9b7; }
+.l4 { width: 100%; background: #f2c6a2; }
+.feedback { font-weight: bold; }
+.correct { color: green; }
+.wrong { color: #b34b35; }
+footer {
+  background: var(--gelap);
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+@media(max-width:600px) {
+  header h1 { font-size: 29px; }
+  nav a { display: inline-block; font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <p>PENDIDIKAN ISLAM • TINGKATAN 1</p>
+  <h1>Makanan Halal Lagi Baik</h1>
+  <p>Bidang Al-Quran | Standard Kandungan 1.9</p>
+  <button class="hero-button"
+    onclick="document.getElementById('pendaftaran').scrollIntoView()">
+    Mula Pembelajaran
+  </button>
+</header>
+
+<nav>
+  <a href="#pengenalan">Pengenalan</a>
+  <a href="#dalil">Dalil</a>
+  <a href="#piramid">Piramid</a>
+  <a href="#ciri">Ciri-ciri</a>
+  <a href="#aktiviti">Aktiviti</a>
+</nav>
+
+<section id="pendaftaran">
+<div class="container">
+  <div class="card">
+    <h2>📝 Pendaftaran Murid</h2>
+    <p>Sila daftarkan maklumat sebelum memulakan pembelajaran.</p>
+
+    <label>Nama murid</label>
+    <input id="nama" placeholder="Masukkan nama penuh">
+
+    <label>Kelas</label>
+    <select id="kelas">
+      <option value="">Pilih kelas</option>
+      <option>1 Amanah</option>
+      <option>1 Bestari</option>
+      <option>1 Cekal</option>
+    </select>
+
+    <button id="daftarBtn" onclick="daftar()">Daftar dan Mula</button>
+    <p id="status"></p>
+  </div>
+</div>
+</section>
+
+<main id="pembelajaran" class="hidden">
+<div class="container">
+
+<div class="card">
+  <h3>Selamat datang, <span id="namaMurid"></span>!</h3>
+  <p>Kelas: <span id="kelasMurid"></span></p>
+</div>
+
+<section id="pengenalan">
+<h2>1. Pengenalan</h2>
+<div class="card">
+  <p>Makanan halal ialah makanan yang dibenarkan oleh syarak untuk dimakan. Makanan yang baik pula ialah makanan yang bersih, selamat, berkhasiat dan memberikan manfaat kepada tubuh badan.</p>
+  <p>Islam menitikberatkan pemilihan makanan kerana makanan mempengaruhi kesihatan fizikal, mental dan rohani manusia.</p>
+</div>
+</section>
+
+<section id="dalil">
+<h2>2. Dalil al-Quran</h2>
+<div class="card">
+  <h3>Surah al-Baqarah ayat 168</h3>
+  <p class="arabic" lang="ar">
+  يَا أَيُّهَا النَّاسُ كُلُوا مِمَّا فِي الْأَرْضِ حَلَالًا طَيِّبًا وَلَا تَتَّبِعُوا خُطُوَاتِ الشَّيْطَانِ إِنَّهُ لَكُمْ عَدُوٌّ مُبِينٌ
+  </p>
+  <p><b>Maksud:</b> Wahai sekalian manusia! Makanlah daripada makanan yang halal lagi baik yang terdapat di bumi dan janganlah kamu mengikuti langkah-langkah syaitan. Sesungguhnya syaitan itu musuh yang nyata bagi kamu.</p>
+</div>
+
+<div class="card">
+  <h3>Pengajaran ayat</h3>
+  <ul>
+    <li>Allah memerintahkan manusia mengambil makanan halal lagi baik.</li>
+    <li>Memilih makanan yang memberikan manfaat kepada tubuh badan.</li>
+    <li>Dilarang mengikuti langkah-langkah syaitan.</li>
+    <li>Syaitan merupakan musuh manusia yang nyata.</li>
+  </ul>
+</div>
+</section>
+
+<section id="piramid">
+<h2>3. Piramid Makanan</h2>
+<div class="card">
+  <p>Piramid makanan menunjukkan kumpulan makanan yang perlu diambil mengikut keperluan tubuh badan.</p>
+  <div class="pyramid">
+    <div class="level l1">Lemak dan minyak</div>
+    <div class="level l2">Protein, ikan, ayam, daging dan telur</div>
+    <div class="level l3">Susu dan produk tenusu</div>
+    <div class="level l4">Sayur-sayuran, buah-buahan dan bijirin</div>
+  </div>
+  <p>Contoh makanan:</p>
+  <div class="grid">
+    <div class="card">🍚 <b>Bijirin</b><p>Nasi, roti dan mi.</p></div>
+    <div class="card">🥕 <b>Sayur</b><p>Lobak merah, timun dan tomato.</p></div>
+    <div class="card">🍎 <b>Buah</b><p>Pisang, anggur dan tembikai.</p></div>
+    <div class="card">🥛 <b>Tenusu</b><p>Susu dan keju.</p></div>
+    <div class="card">🐟 <b>Protein</b><p>Ikan, ayam, telur dan kekacang.</p></div>
+    <div class="card">🫒 <b>Lemak</b><p>Minyak dan makanan berlemak.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="hadis">
+<h2>4. Dalil Hadis</h2>
+<div class="card">
+  <p>Daripada Abu Hurairah RA, Rasulullah SAW menceritakan tentang seorang lelaki yang bermusafir dalam keadaan kusut dan berdebu. Lelaki itu mengangkat kedua-dua tangannya ke langit lalu berdoa. Namun, makanan, minuman, pakaian dan kehidupannya daripada sumber yang haram. Maka, bagaimana doanya akan diperkenankan?</p>
+  <p><b>Sumber: Riwayat Muslim.</b></p>
+  <h3>Pengajaran hadis</h3>
+  <ul>
+    <li>Memastikan makanan dan minuman daripada sumber halal.</li>
+    <li>Menjauhi perkara yang haram.</li>
+    <li>Menjaga sumber pendapatan dan kehidupan.</li>
+  </ul>
+</div>
+</section>
+
+<section id="ciri">
+<h2>5. Empat Ciri Makanan Halal Lagi Baik</h2>
+<div class="grid">
+  <div class="card"><h3>🧼 Bersih</h3><p>Bebas daripada kekotoran dan tidak tercemar.</p></div>
+  <div class="card"><h3>💪 Berkhasiat</h3><p>Mengandungi nutrien yang diperlukan oleh tubuh badan.</p></div>
+  <div class="card"><h3>⚖️ Seimbang</h3><p>Mengandungi pelbagai nutrien yang mencukupi.</p></div>
+  <div class="card"><h3>🎯 Mengikut keperluan</h3><p>Sesuai dengan keperluan tubuh badan dan tidak berlebihan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>6. Pengajaran dan Amalan Harian</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Pengajaran</h3>
+    <ul>
+      <li>Mematuhi perintah Allah SWT.</li>
+      <li>Menjauhi makanan haram.</li>
+      <li>Menjaga kebersihan makanan.</li>
+      <li>Mengamalkan pemakanan seimbang.</li>
+      <li>Mengelakkan pembaziran.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Amalan harian</h3>
+    <ul>
+      <li>Memeriksa logo halal.</li>
+      <li>Memastikan makanan bersih.</li>
+      <li>Memilih makanan berkhasiat.</li>
+      <li>Mempelbagaikan kumpulan makanan.</li>
+      <li>Mengambil makanan secara sederhana.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section id="aktiviti">
+<h2>7. Aktiviti Interaktif</h2>
+
+<div class="card">
+<h3>Aktiviti 1: Kuiz Objektif</h3>
+<div id="kuiz"></div>
+<button onclick="semakKuiz()">Semak jawapan</button>
+<button onclick="binaKuiz()">Cuba semula</button>
+<div id="keputusanKuiz"></div>
+</div>
+
+<div class="card">
+<h3>Aktiviti 2: Padankan Istilah</h3>
+<div id="padanan"></div>
+<button onclick="semakPadanan()">Semak padanan</button>
+<div id="keputusanPadanan"></div>
+</div>
+
+<div class="card">
+<h3>Aktiviti 3: Betul atau Salah</h3>
+<div id="betulSalah"></div>
+<button onclick="semakBetulSalah()">Semak jawapan</button>
+<div id="keputusanBS"></div>
+</div>
+
+<div class="card">
+<h3>Aktiviti 4: Soalan KBAT</h3>
+<label>1. Ali membeli makanan tetapi tidak memeriksa status halalnya. Apakah yang perlu dilakukan Ali sebelum membeli makanan dan mengapa?</label>
+<textarea id="kbat1" rows="3"></textarea>
+
+<label>2. Ahmad gemar makan makanan segera dan jarang mengambil sayur-sayuran serta buah-buahan. Mengapakah Ahmad perlu mengubah tabiat pemakanannya?</label>
+<textarea id="kbat2" rows="3"></textarea>
+
+<label>3. Seorang murid mendapati makanan yang hendak dimakannya kotor dan mungkin tercemar. Apakah tindakan yang patut dilakukan dan mengapa?</label>
+<textarea id="kbat3" rows="3"></textarea>
+
+<button onclick="document.getElementById('cadanganKBAT').classList.toggle('hidden')">Lihat cadangan jawapan</button>
+<div id="cadanganKBAT" class="hidden">
+  <p><b>1.</b> Memeriksa logo atau status halal bagi memastikan makanan dibenarkan syarak.</p>
+  <p><b>2.</b> Mengambil makanan daripada pelbagai kumpulan supaya mendapat nutrien yang diperlukan.</p>
+  <p><b>3.</b> Tidak memakan makanan tersebut dan memilih makanan yang bersih serta selamat.</p>
+</div>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <p>Pendidikan Islam Tingkatan 1</p>
+  <p>Makanan Halal Lagi Baik</p>
+</footer>
+
+<script>
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzMQPNdHmpN_dRcHBhUbSCGN5UPd4sbdBfPpei_KA2pfgTgu-o-8WpW3M2TpK7MSc8X/exec";
+
+const soalan = [
+["Surah apakah yang menjadi dalil makanan halal lagi baik?",["Ali Imran","al-Baqarah","al-Fatihah","al-Ikhlas"],1],
+["Apakah nombor ayat yang dipelajari?",["160","165","168","170"],2],
+["Siapakah musuh manusia yang nyata?",["Malaikat","Syaitan","Manusia","Haiwan"],1],
+["Apakah maksud halal?",["Dibenarkan syarak","Mahal","Manis","Diimport"],0],
+["Makanan yang baik mestilah?",["Kotor","Bermanfaat dan bersih","Mahal","Pedas"],1],
+["Siapakah perawi hadis yang dipelajari?",["Abu Hurairah RA","Umar RA","Ali RA","Bilal RA"],0],
+["Hadis tersebut diriwayatkan oleh?",["Bukhari","Muslim","Tirmizi","Abu Daud"],1],
+["Yang manakah ciri makanan halal lagi baik?",["Bersih dan berkhasiat","Mahal dan besar","Pedas dan masin","Panas dan sejuk"],0],
+["Mengapa perlu memastikan sumber makanan halal?",["Mematuhi syarak","Mengikut kawan","Supaya mahal","Supaya cantik"],0],
+["Apakah yang perlu diperiksa sebelum membeli makanan?",["Status halal","Warna sahaja","Saiz bungkusan","Harga sahaja"],0]
+];
+
+function binaKuiz() {
+  document.getElementById("kuiz").innerHTML = soalan.map((s,i) => `
+    <div class="card">
+      <b>${i+1}. ${s[0]}</b>
+      ${s[1].map((a,j)=>`
+        <label><input type="radio" name="q${i}" value="${j}" style="width:auto">
+        ${String.fromCharCode(65+j)}. ${a}</label><br>`).join("")}
+      <p id="f${i}" class="feedback"></p>
+    </div>`).join("");
+  document.getElementById("keputusanKuiz").innerHTML="";
+}
+
+function semakKuiz() {
+  let markah=0;
+  soalan.forEach((s,i)=>{
+    let jawapan=document.querySelector(`input[name="q${i}"]:checked`);
+    let betul=jawapan && Number(jawapan.value)===s[2];
+    if(betul) markah++;
+    let f=document.getElementById("f"+i);
+    f.className="feedback "+(betul?"correct":"wrong");
+    f.textContent=betul?"Betul!":"Jawapan: "+s[1][s[2]];
+  });
+  document.getElementById("keputusanKuiz").innerHTML=
+    `<h3>Markah anda: ${markah}/10</h3>`;
+  simpanMarkah(markah);
+}
+
+const istilah=[
+["Bersih","Bebas daripada kekotoran dan pencemaran"],
+["Berkhasiat","Mengandungi nutrien yang diperlukan badan"],
+["Seimbang","Mengandungi pelbagai nutrien"],
+["Mengikut keperluan","Berdasarkan keperluan tubuh badan"],
+["Halal","Dibenarkan oleh syarak"]
+];
+
+function binaPadanan(){
+  document.getElementById("padanan").innerHTML=istilah.map((x,i)=>`
+    <p><b>${x[0]}</b></p>
+    <select id="p${i}">
+      <option value="">Pilih maksud</option>
+      ${istilah.map((y,j)=>`<option value="${j}">${y[1]}</option>`).join("")}
+    </select>`).join("");
+}
+function semakPadanan(){
+  let skor=0;
+  istilah.forEach((x,i)=>{
+    if(document.getElementById("p"+i).value==i)skor++;
+  });
+  document.getElementById("keputusanPadanan").innerHTML=`Markah: ${skor}/5`;
+}
+
+const pernyataan=[
+["Allah memerintahkan manusia mengambil makanan halal lagi baik.",true],
+["Syaitan ialah musuh manusia yang nyata.",true],
+["Makanan haram boleh dimakan jika kelihatan bersih.",false],
+["Makanan yang baik mestilah bersih.",true],
+["Nutrien tidak penting kepada tubuh badan.",false],
+["Pemakanan seimbang mengandungi pelbagai nutrien.",true],
+["Makanan boleh diambil secara berlebihan.",false],
+["Sumber makanan mestilah halal.",true],
+["Hadis yang dipelajari diriwayatkan oleh Muslim.",true],
+["Pemakanan yang baik membantu menjaga kesihatan.",true]
+];
+
+function binaBetulSalah(){
+ document.getElementById("betulSalah").innerHTML=pernyataan.map((x,i)=>`
+ <div class="card"><b>${i+1}. ${x[0]}</b><br>
+ <label><input style="width:auto" type="radio" name="bs${i}" value="true"> Betul</label>
+ <label><input style="width:auto" type="radio" name="bs${i}" value="false"> Salah</label>
+ </div>`).join("");
+}
+function semakBetulSalah(){
+ let skor=0;
+ pernyataan.forEach((x,i)=>{
+  let a=document.querySelector(`input[name="bs${i}"]:checked`);
+  if(a && (a.value==="true")===x[1])skor++;
+ });
+ document.getElementById("keputusanBS").innerHTML=`Markah: ${skor}/10`;
+}
+
+function hantar(payload){
+ return new Promise((resolve,reject)=>{
+  if(!APPS_SCRIPT_URL.startsWith("https://script.google.com/macros/s/")){
+   reject(new Error("URL Apps Script belum dimasukkan."));
+   return;
+  }
+  const frame=document.createElement("iframe");
+  frame.name="sheetFrame";
+  frame.style.display="none";
+  document.body.appendChild(frame);
+  const form=document.createElement("form");
+  form.method="POST";
+  form.action=APPS_SCRIPT_URL;
+  form.target=frame.name;
+  const input=document.createElement("input");
+  input.name="payload";
+  input.value=JSON.stringify(payload);
+  form.appendChild(input);
+  form.style.display="none";
+  document.body.appendChild(form);
+  const timer=setTimeout(()=>{
+   window.removeEventListener("message",listener);
+   form.remove();frame.remove();
+   reject(new Error("Tiada pengesahan diterima daripada Google Sheets."));
+  },15000);
+  function listener(e){
+   const d=e.data;
+   if(d && d.source==="halal-food-app" && d.requestId===payload.requestId){
+    clearTimeout(timer);
+    window.removeEventListener("message",listener);
+    form.remove();frame.remove();
+    d.ok?resolve(d):reject(new Error(d.message));
+   }
+  }
+  window.addEventListener("message",listener);
+  form.submit();
+ });
+}
+
+let murid=null;
+function idBaru(){
+ return "s-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+}
+async function daftar(){
+ const nama=document.getElementById("nama").value.trim();
+ const kelas=document.getElementById("kelas").value;
+ const status=document.getElementById("status");
+ const btn=document.getElementById("daftarBtn");
+ if(nama.length<2 || !kelas){
+  status.textContent="Sila isi nama dan pilih kelas.";
+  return;
+ }
+ btn.disabled=true;
+ status.textContent="Sedang menghantar pendaftaran...";
+ const data={
+  type:"register",
+  requestId:idBaru(),
+  sessionId:idBaru(),
+  name:nama,
+  klass:kelas
+ };
+ try{
+  await hantar(data);
+  murid=data;
+  sessionStorage.setItem("muridHalal",JSON.stringify(murid));
+  bukaPembelajaran();
+ }catch(e){
+  status.textContent="Pendaftaran gagal: "+e.message;
+  btn.disabled=false;
+ }
+}
+function bukaPembelajaran(){
+ document.getElementById("pendaftaran").classList.add("hidden");
+ document.getElementById("pembelajaran").classList.remove("hidden");
+ document.getElementById("namaMurid").textContent=murid.name;
+ document.getElementById("kelasMurid").textContent=murid.klass;
+}
+async function simpanMarkah(markah){
+ if(!murid)return;
+ try{
+  await hantar({
+   type:"score",
+   requestId:idBaru(),
+   sessionId:murid.sessionId,
+   score:markah
+  });
+  document.getElementById("keputusanKuiz").innerHTML+="<p>Markah berjaya direkodkan.</p>";
+ }catch(e){
+  document.getElementById("keputusanKuiz").innerHTML+=
+   "<p>Markah belum berjaya direkodkan. "+e.message+"</p>";
+ }
+}
+binaKuiz();
+binaPadanan();
+binaBetulSalah();
+
+try{
+ const s=JSON.parse(sessionStorage.getItem("muridHalal"));
+ if(s && s.name && s.sessionId){murid=s;bukaPembelajaran();}
+}catch(e){}
+</script>
+</body>
+</html>
